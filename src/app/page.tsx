@@ -1,103 +1,199 @@
-import Image from "next/image";
+import { Button, Card, Header, Hero, ProductSlider, Footer } from '@/components';
+import { ArrowRightIcon, CheckIcon, StarIcon, HeartIcon } from '@/components/icons';
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen">
+      {/* Header */}
+      <Header />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Hero Section */}
+      <Hero />
+
+      {/* Product Slider */}
+      <ProductSlider />
+
+      {/* Design System Showcase */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-heading font-bold text-hasmag-black mb-4">
+              Design System Showcase
+            </h2>
+            <p className="text-lg text-hasmag-gray font-body">
+              Featuring Montserrat headings, Lato body text, and our signature red accent
+            </p>
+          </div>
+
+          {/* Typography Examples */}
+          <div className="mb-16">
+            <Card className="mb-8">
+              <Card.Header>
+                <h3 className="text-xl">Typography Scale</h3>
+              </Card.Header>
+              <Card.Content>
+                <div className="space-y-6">
+                  <div>
+                    <h1 className="text-4xl font-heading font-bold text-hasmag-black mb-2">
+                      Heading 1 - Montserrat Bold
+                    </h1>
+                    <p className="text-hasmag-gray font-body">
+                      This is body text using Lato - perfect for readability and modern appeal.
+                    </p>
+                  </div>
+                  <div>
+                    <h2 className="text-3xl font-heading font-semibold text-hasmag-black mb-2">
+                      Heading 2 - Montserrat Semibold
+                    </h2>
+                    <p className="text-hasmag-gray font-body">
+                      Lato provides excellent readability for longer text content and maintains 
+                      the industrial feel while being approachable.
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="text-2xl font-heading font-medium text-hasmag-black mb-2">
+                      Heading 3 - Montserrat Medium
+                    </h3>
+                    <p className="text-hasmag-gray font-body">
+                      The combination creates a perfect balance between strong industrial branding 
+                      and user-friendly interface design.
+                    </p>
+                  </div>
+                </div>
+              </Card.Content>
+            </Card>
+          </div>
+
+          {/* Button Variations */}
+          <div className="mb-16">
+            <Card>
+              <Card.Header>
+                <h3 className="text-xl">Button Components</h3>
+              </Card.Header>
+              <Card.Content>
+                <div className="space-y-6">
+                  <div>
+                    <h4 className="text-lg font-heading font-semibold text-hasmag-black mb-4">Primary Buttons</h4>
+                    <div className="flex flex-wrap gap-4">
+                      <Button size="sm">Small Button</Button>
+                      <Button size="md">Medium Button</Button>
+                      <Button size="lg">Large Button</Button>
+                    </div>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-heading font-semibold text-hasmag-black mb-4">Button Variants</h4>
+                    <div className="flex flex-wrap gap-4">
+                      <Button variant="primary">Primary</Button>
+                      <Button variant="secondary">Secondary</Button>
+                      <Button variant="outline">Outline</Button>
+                    </div>
+                  </div>
+                  <div>
+                    <h4 className="text-lg font-heading font-semibold text-hasmag-black mb-4">With Icons</h4>
+                    <div className="flex flex-wrap gap-4">
+                      <Button className="flex items-center gap-2">
+                        <CheckIcon size={16} />
+                        Success
+                      </Button>
+                      <Button variant="outline" className="flex items-center gap-2">
+                        <StarIcon size={16} />
+                        Featured
+                      </Button>
+                      <Button variant="secondary" className="flex items-center gap-2">
+                        <HeartIcon size={16} />
+                        Favorite
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </Card.Content>
+            </Card>
+          </div>
+
+          {/* Card Variations */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card>
+              <Card.Header>
+                <h3 className="text-lg">Standard Card</h3>
+              </Card.Header>
+              <Card.Content>
+                <p className="text-hasmag-gray mb-4">
+                  This is a standard card with the signature red header and clean white content area.
+                </p>
+                <Button size="sm">Learn More</Button>
+              </Card.Content>
+            </Card>
+
+            <Card variant="featured">
+              <Card.Header>
+                <h3 className="text-lg">Featured Card</h3>
+              </Card.Header>
+              <Card.Content>
+                <p className="text-hasmag-gray mb-4">
+                  Featured cards have enhanced styling with a red border accent and elevated shadow.
+                </p>
+                <Button size="sm">Get Started</Button>
+              </Card.Content>
+            </Card>
+
+            <Card>
+              <Card.Header>
+                <h3 className="text-lg">Product Card</h3>
+              </Card.Header>
+              <Card.Content>
+                <p className="text-hasmag-gray mb-4">
+                  Perfect for showcasing products, services, or features with consistent branding.
+                </p>
+              </Card.Content>
+              <Card.Footer>
+                <Button variant="outline" className="w-full">
+                  View Details
+                </Button>
+              </Card.Footer>
+            </Card>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      {/* Color Palette Section */}
+      <section className="py-16 bg-hasmag-light-gray">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-heading font-bold text-hasmag-black mb-4">
+              Brand Color Palette
+            </h2>
+            <p className="text-lg text-hasmag-gray font-body">
+              Our signature colors define the Hasmag industrial aesthetic
+            </p>
+          </div>
+          
+          <div className="grid md:grid-cols-4 gap-6">
+            <div className="text-center">
+              <div className="w-full h-24 bg-hasmag-red rounded-lg mb-4 shadow-md"></div>
+              <h3 className="font-heading font-semibold text-hasmag-black">Hasmag Red</h3>
+              <p className="text-sm text-hasmag-gray font-body">#d32f2f</p>
+            </div>
+            <div className="text-center">
+              <div className="w-full h-24 bg-hasmag-black rounded-lg mb-4 shadow-md"></div>
+              <h3 className="font-heading font-semibold text-hasmag-black">Hasmag Black</h3>
+              <p className="text-sm text-hasmag-gray font-body">#222222</p>
+            </div>
+            <div className="text-center">
+              <div className="w-full h-24 bg-hasmag-gray rounded-lg mb-4 shadow-md"></div>
+              <h3 className="font-heading font-semibold text-hasmag-black">Hasmag Gray</h3>
+              <p className="text-sm text-hasmag-gray font-body">#444444</p>
+            </div>
+            <div className="text-center">
+              <div className="w-full h-24 bg-white border-2 border-gray-200 rounded-lg mb-4 shadow-md"></div>
+              <h3 className="font-heading font-semibold text-hasmag-black">White</h3>
+              <p className="text-sm text-hasmag-gray font-body">#ffffff</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }
